@@ -82,7 +82,7 @@ window.PROGRAM = {
       ]
     },
     'tahev-stol': {
-      name: 'Tåhev', load: { legger: 85, mage: 15 }, kit: 'Kjøkkenbenken å holde i',
+      name: 'Tåhev', load: { legger: 100 }, kit: 'Kjøkkenbenken å holde i',
       dose: '3 runder × 15', sets: 3, reps: '15 ganger', rest: 45,
       steps: ['Stå rett foran kjøkkenbenken, og hold lett i kanten.', 'Gå opp på tærne så høyt du klarer, og hold et sekund.', 'Senk rolig ned på hælene.'],
       tip: 'Utfordring: gjør den på ett bein, og bytt etter runden.',
@@ -106,7 +106,7 @@ window.PROGRAM = {
       ]
     },
     'tahev': {
-      name: 'Tåhev med manualer', load: { legger: 90, mage: 10 }, kit: 'To manualer',
+      name: 'Tåhev med manualer', load: { legger: 100 }, kit: 'To manualer',
       dose: '3 runder × 15', sets: 3, reps: '15 ganger', rest: 45,
       steps: ['Stå rett med en manual i hver hånd.', 'Gå opp på tærne så høyt du klarer, og hold et sekund.', 'Senk rolig ned på hælene.'],
       tip: 'Utfordring: gjør den på ett bein, med en hånd mot veggen.', careful: '',
@@ -131,10 +131,10 @@ window.PROGRAM = {
       ]
     },
     'skraplanke': {
-      name: 'Planke mot kjøkkenbenken', load: { mage: 70, skuldre: 20, bryst: 10 }, kit: 'Kjøkkenbenken eller en stødig stol',
+      name: 'Planke mot sofabordet', load: { mage: 70, skuldre: 20, bryst: 10 }, kit: 'Et stødig sofabord eller en stødig stol',
       dose: '3 ganger × 30 sek', sets: 3, reps: '30 sek', rest: 45, timed: 30,
-      steps: ['Sett hendene på kanten av kjøkkenbenken, og gå bakover til kroppen er rett og skrå.', 'Stram magen og setet, og hold stillingen.', 'Pust rolig hele tiden.'],
-      tip: 'Utfordring: hold i 45 sekunder, eller bruk en lavere flate.',
+      steps: ['Sett hendene på kanten av sofabordet, og gå bakover til kroppen er rett fra hode til hæler.', 'Stram magen og setet, og hold stillingen.', 'Pust rolig hele tiden.'],
+      tip: 'Utfordring: hold i 45 sekunder, eller gjør planken på gulvet.',
       careful: 'Ikke la hoftene henge ned.',
       view: 'side', tempo: [1.5, 1.2, 1.5, 1.2], props: [{ t: 'bench', x: 150, w: 50, y: 160 }],
       poses: [
@@ -142,16 +142,28 @@ window.PROGRAM = {
         { P: [100, 149], N: [148, 127], an: { ik: [160, 160], bend: -1 }, af: { ik: [158, 160], bend: -1 }, ln: { ik: [40, 190], toe: [46, 198] }, lf: { ik: [38, 190], toe: [44, 198] } }
       ]
     },
-    'w-klem': {
-      name: 'Skulderbladklem', load: { rygg: 65, skuldre: 35 }, kit: 'Ingenting',
-      dose: '3 runder × 12', sets: 3, reps: '12 ganger', rest: 45,
-      steps: ['Stå rett med armene foran deg, albuene bøyd og hendene opp, som en W.', 'Dra albuene bakover og ned, og klem skulderbladene sammen.', 'Hold i to sekunder, og slipp rolig tilbake.'],
-      tip: 'Kjempebra for holdningen. Kan gjøres hver dag.',
-      careful: 'Hold skuldrene nede, langt fra ørene.',
-      view: 'side', tempo: [1.0, 1.4, 1.2, 0.4], props: [],
+    'roing-pose': {
+      name: 'Roing med handlepose', anim: 'roing-manual', load: { rygg: 65, armer: 25, skuldre: 10 }, kit: 'En handlepose med noe tungt (melk, vannflasker) og en stol',
+      dose: '3 runder × 12 per arm', sets: 3, reps: '12 per arm', rest: 60,
+      steps: ['Støtt den ene hånden på stolsetet, og len deg frem med rett rygg. Hold posen i den andre hånden.', 'Trekk posen opp mot hoften, med albuen tett inntil kroppen.', 'Senk rolig ned. Bytt arm etter runden.'],
+      tip: 'Gjør posen tyngre etter hvert. To melkekartonger er 2 kilo.',
+      careful: 'Ryggen er rett hele veien. Klem skulderbladet bakover på toppen.',
+      view: 'side', tempo: [1.0, 0.5, 1.4, 0.4], props: [{ t: 'chair', x: 170, y: 142, back: 'right' }, { t: 'db', on: ['an'], grip: 'neutral' }],
       poses: [
-        { P: [108, 113], t: 0, an: [82, 172], af: [80, 170], ln: { ik: [112, 195] }, lf: { ik: [106, 195] } },
-        { P: [108, 113], t: -2, an: [-40, 150], af: [-42, 148], ln: { ik: [112, 195] }, lf: { ik: [106, 195] } }
+        { P: [92, 112], t: 70, an: [0, 0], af: { ik: [148, 142] }, ln: { ik: [104, 195] }, lf: { ik: [92, 195] } },
+        { P: [92, 112], t: 70, an: { ik: [118, 112], bend: -1 }, af: { ik: [148, 142] }, ln: { ik: [104, 195] }, lf: { ik: [92, 195] } }
+      ]
+    },
+    'rygghev': {
+      name: 'Rygghev', load: { rygg: 70, sete: 20, skuldre: 10 }, kit: 'Matte eller teppe',
+      dose: '3 runder × 10–12', sets: 3, reps: '10–12 ganger', rest: 45, video: 'videos/rygghev.mp4',
+      steps: ['Ligg på magen med armene langs siden og pannen mot matten.', 'Løft brystet, armene og beina litt opp fra gulvet samtidig.', 'Hold i to sekunder, og senk rolig ned.'],
+      tip: 'Utfordring: strekk armene frem over hodet.',
+      careful: 'Se ned i matten, så nakken holder seg i forlengelsen av ryggen.',
+      view: 'side', tempo: [1.1, 1.4, 1.2, 0.6], props: [{ t: 'mat', x: 10, w: 200 }],
+      poses: [
+        { P: [96, 188], N: [148, 189], h: 4, an: [-88, -88], af: [-88, -88], ln: { ik: [15, 190], toe: [4, 194] }, lf: { ik: [15, 190], toe: [4, 194] } },
+        { P: [96, 187], N: [146, 172], h: 0, an: [-72, -72], af: [-72, -72], ln: { ik: [17, 179], toe: [6, 182] }, lf: { ik: [17, 179], toe: [6, 182] } }
       ]
     },
     'fuglehund': {
@@ -168,26 +180,26 @@ window.PROGRAM = {
     },
     'skulderpress': {
       name: 'Skulderpress', load: { skuldre: 65, armer: 25, rygg: 10 }, kit: 'To manualer',
-      dose: '3 runder × 10–12', sets: 3, reps: '10–12 ganger', rest: 60,
-      steps: ['Stå eller sitt rett, og hold manualene i skulderhøyde.', 'Press dem rett opp over hodet.', 'Senk rolig ned til skulderhøyde.'],
+      dose: '3 runder × 10–12', sets: 3, reps: '10–12 ganger', rest: 60, video: 'videos/skulderpress.mp4',
+      steps: ['Stå eller sitt rett, og hold manualene i skulderhøyde med håndflatene frem.', 'Press dem rett opp over hodet.', 'Senk rolig ned til skulderhøyde.'],
       tip: 'Sitt på en stol hvis du vil stå stødigere.',
       careful: 'Ikke svai i ryggen. Stram magen litt.',
-      view: 'front', tempo: [1.0, 0.4, 1.5, 0.4], props: [{ t: 'db', on: ['ar', 'al'] }],
+      view: 'front', tempo: [1.0, 0.4, 1.5, 0.4], props: [{ t: 'db', on: ['ar', 'al'], axis: 'x' }],
       poses: [
         { P: [110, 113], ar: [90, 178], al: [90, 178], lr: [2, 2], ll: [2, 2] },
         { P: [110, 113], ar: [168, 176], al: [168, 176], lr: [2, 2], ll: [2, 2] }
       ]
     },
     'roing-manual': {
-      name: 'Roing med én manual', load: { rygg: 65, armer: 25, skuldre: 10 }, kit: 'Én manual og en stol',
+      name: 'Roing med én manual', load: { rygg: 65, armer: 25, skuldre: 10 }, kit: 'Én manual og en stol eller sofakant',
       dose: '3 runder × 10–12 per arm', sets: 3, reps: '10–12 per arm', rest: 60,
       steps: ['Støtt den ene hånden på stolsetet, og len deg frem med rett rygg.', 'Trekk manualen opp mot hoften, med albuen tett inntil kroppen.', 'Senk rolig ned. Bytt arm etter runden.'],
       tip: 'Klem skulderbladet bakover når manualen er oppe.',
       careful: 'Ryggen er rett hele veien. Ikke vri overkroppen.',
-      view: 'side', tempo: [1.0, 0.5, 1.4, 0.4], props: [{ t: 'chair', x: 140, back: 'right' }, { t: 'db', on: ['an'] }],
+      view: 'side', tempo: [1.0, 0.5, 1.4, 0.4], props: [{ t: 'chair', x: 170, y: 142, back: 'right' }, { t: 'db', on: ['an'], grip: 'neutral' }],
       poses: [
-        { P: [92, 114], t: 58, an: [2, 2], af: { ik: [150, 152] }, ln: { ik: [104, 195] }, lf: { ik: [96, 195] } },
-        { P: [92, 114], t: 58, an: { ik: [110, 118], bend: -1 }, af: { ik: [150, 152] }, ln: { ik: [104, 195] }, lf: { ik: [96, 195] } }
+        { P: [92, 112], t: 70, an: [0, 0], af: { ik: [148, 142] }, ln: { ik: [104, 195] }, lf: { ik: [92, 195] } },
+        { P: [92, 112], t: 70, an: { ik: [118, 112], bend: -1 }, af: { ik: [148, 142] }, ln: { ik: [104, 195] }, lf: { ik: [92, 195] } }
       ]
     },
     'sidehev': {
@@ -341,8 +353,8 @@ window.PROGRAM = {
   },
 
   sessions: {
-    Au: { name: 'Styrke A', code: 'A', sub: 'Hele kroppen', minutes: 30, list: ['reis-deg', 'armhev-vegg', 'sidebein', 'w-klem', 'tahev-stol', 'skraplanke'] },
-    Bu: { name: 'Styrke B', code: 'B', sub: 'Hele kroppen', minutes: 30, list: ['stegopp', 'hofte-bak', 'armhev-vegg', 'w-klem', 'fuglehund', 'baere'] },
+    Au: { name: 'Styrke A', code: 'A', sub: 'Hele kroppen', minutes: 30, list: ['reis-deg', 'armhev-vegg', 'roing-pose', 'sidebein', 'tahev-stol', 'skraplanke'] },
+    Bu: { name: 'Styrke B', code: 'B', sub: 'Hele kroppen', minutes: 30, list: ['stegopp', 'hofte-bak', 'armhev-vegg', 'rygghev', 'fuglehund', 'baere'] },
     Am: { name: 'Styrke A', code: 'A', sub: 'Hele kroppen, med manualer', minutes: 35, list: ['reis-deg', 'skulderpress', 'roing-manual', 'markloft', 'bicepscurl', 'tahev', 'handledd'] },
     Bm: { name: 'Styrke B', code: 'B', sub: 'Hele kroppen, med manualer', minutes: 35, list: ['stegopp', 'armhev-vegg', 'sidehev', 'hammercurl', 'triceps', 'bondegang', 'handledd-revers'] },
     GB: { name: 'Grep og balanse', code: 'G', sub: 'Kort økt', minutes: 10, list: ['tandem', 'ett-bein', 'handkle', 'klem', 'baere'] }
