@@ -137,7 +137,8 @@
     app.innerHTML = `<div class="wrap">
       <button class="advbtn" id="toadv" aria-label="Bytt til avansert stil med 3D-kropp">${I.cube}Avansert stil</button>
       <p class="date">${DAYS[wd][0].toUpperCase() + DAYS[wd].slice(1)} ${now.getDate()}. ${MONTHS[now.getMonth()]}</p>
-      <h1 class="hello">${greet()}, ${P.name}!</h1>
+      <h1 class="hello">${greet()}, ${who()}!</h1>
+      ${P.people && !st.who ? `<div class="whobox"><b>Hvem trener på denne telefonen?</b><div class="sizes" role="group">${P.people.map(n => `<button data-who="${n}">${n}</button>`).join('')}</div></div>` : ''}
       <p class="ask">Hva vil du trene i dag?</p>
       ${todayCard}
       <div class="week">${week}</div>
@@ -159,7 +160,7 @@
       </div>
       <p class="foot">${P.credit || ''}</p></div>`;
     body2d($('#body2d'), 'front');
-    $('#toadv').onclick = () => api.setMode('avansert');
+    $('#toadv').onclick = () => api.setMode('avansert'); bindWho();
     $$('.flip button').forEach(b => b.onclick = () => { $$('.flip button').forEach(x => x.setAttribute('aria-pressed', x === b)); body2d($('#body2d'), b.dataset.view); });
   }
   const areaList = id => Object.keys(EX).filter(k => EX[k].areas.includes(id)).sort((a, b) => (EX[b].load[id] || 0) - (EX[a].load[id] || 0));
@@ -276,10 +277,14 @@
       <div class="stage"><video class="frikk" src="${P.greeting.video}" poster="${P.greeting.poster}" controls playsinline preload="metadata" autoplay></video></div>
       ${P.greetingOld ? `<h2 class="sec">${P.greetingOld.title}</h2><p class="kit">Hilsenen fra i fjor, da det første programmet kom.</p><div class="stage"><video class="frikk" src="${P.greetingOld.video}" poster="${P.greetingOld.poster}" controls playsinline preload="none"></video></div>` : ''}</div>`;
   }
+  // the app can be shared by several people: each phone remembers who trains on it
+  const who = () => (P.people && st.who) || P.name;
+  function bindWho() { $$('[data-who]').forEach(b => b.onclick = () => { st.who = b.dataset.who; save(); route(); }); }
   function vSettings() {
     app.innerHTML = `<div class="wrap"><div class="bar">${backBtn()}</div><h1 class="hello" style="font-size:1.9rem">Innstillinger</h1>
       <h2 class="sec">Tekststørrelse</h2>
       <div class="sizes" role="group">${[['normal', 'Normal'], ['stor', 'Stor'], ['ekstra', 'Ekstra stor']].map(([v, l]) => `<button data-size="${v}" aria-pressed="${st.size === v}">${l}</button>`).join('')}</div>
+      ${P.people ? `<h2 class="sec">Hvem trener på denne telefonen?</h2><div class="sizes" role="group">${P.people.map(n => `<button data-who="${n}" aria-pressed="${st.who === n}">${n}</button>`).join('')}</div>` : ''}
       <h2 class="sec">${P.planLabel || 'Treningsplan'}</h2>
       <div class="more" style="margin-top:0">${Object.entries(P.plans).map(([k, p]) => `<button class="row" data-plan="${k}"><span class="ic">${I.list}</span><div><b>${p.name}${p.tag ? ' (' + p.tag.toLowerCase() + ')' : ''}${plan() === p ? ' ✓' : ''}</b><span>${p.desc}</span></div></button>`).join('')}</div>
       <h2 class="sec">Visning</h2>
@@ -290,6 +295,7 @@
       <h2 class="sec">Legg appen på hjem-skjermen</h2>
       <div class="qa"><div><b>iPhone</b><p>Trykk på del-knappen nederst i Safari, og velg «Legg til på Hjem-skjerm».</p></div></div></div>`;
     $$('.sizes button').forEach(b => b.onclick = () => { st.size = b.dataset.size; save(); applySize(); vSettings(); });
+    bindWho();
     $$('[data-plan]').forEach(b => b.onclick = () => { st.plan = b.dataset.plan; save(); toast('Planen er endret til ' + P.plans[st.plan].name.toLowerCase() + '.'); vSettings(); });
     $$('[data-mode]').forEach(b => b.onclick = () => { setMode(b.dataset.mode); location.hash = 'hjem'; });
   }
@@ -424,7 +430,7 @@
   function runEnd() {
     logRun();
     const min = st.log[st.log.length - 1].min, n = weekCount();
-    shell(`<div class="cheer"><div class="big">🎉</div><h2>Bra jobbet, ${P.name}!</h2>
+    shell(`<div class="cheer"><div class="big">🎉</div><h2>Bra jobbet, ${who()}!</h2>
       <p>Du fullførte ${run.s.name} på ${min} minutt${min > 1 ? 'er' : ''}.${run.k !== 'balanse' ? ` Det er økt nummer ${n} denne uken.` : ''}</p></div>
       <div class="act"><button class="btn big teal" id="e-home">Tilbake til start</button></div>`, 1);
     beep();
@@ -463,7 +469,7 @@
     import('./body3d.js').then(m => m.mount($('#adv'), api)).catch(err => { console.error(err); setMode('enkel'); vHome(); mountFigs(); toast('3D-visningen virker ikke på denne enheten.'); });
   }
   // what the 3D view may use
-  const api = { P, EX, AREAS, st, exCard, mountFigs, stopFigs, weekCount, suggestion, greet, I, setMode: m => { setMode(m); route(); } };
+  const api = { P, EX, AREAS, st, who: () => who(), exCard, mountFigs, stopFigs, weekCount, suggestion, greet, I, setMode: m => { setMode(m); route(); } };
   window.App = api;
 
   document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); const to = b.dataset.go; if (history.length > 1 && sessionStorage.getItem('lt-nav')) history.back(); else location.hash = to; } });

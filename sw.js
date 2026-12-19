@@ -1,5 +1,5 @@
 /* Offline support: show the cached copy at once, and refresh the cache in the background. */
-const CACHE = 'mimmi-v3';
+const CACHE = 'mimmi-v4';
 const CORE = ['./', 'index.html', 'css/app.css', 'js/program.js', 'js/figure.js', 'js/app.js', 'js/body3d.js', 'manifest.webmanifest',
   'fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'fonts/atkinson-hyperlegible-latin-700-normal.woff2',
   'img/body-front.webp', 'img/body-back.webp', 'img/hit-front.png', 'img/hit-back.png',

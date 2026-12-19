@@ -262,3 +262,5 @@ a{color:var(--teal)}
 .vpick button[aria-pressed=true]{border-color:#1f5e4c;background:#eef5f1;color:#1f5e4c}
 :root.adv .vpick button{background:transparent;color:#cfeee9;border-color:rgba(120,220,210,.35)}
 :root.adv .vpick button[aria-pressed=true]{background:rgba(60,200,190,.18)}
+.whobox{background:#fff;border-radius:22px;padding:16px 18px;margin:12px 0 4px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.whobox b{display:block;margin-bottom:10px;font-size:1.1rem}
+:root.adv .whobox{background:rgba(20,40,45,.7)}

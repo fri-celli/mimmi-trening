@@ -1,8 +1,9 @@
-/* Mimmis treningsprogram. Alt innhold ligger her.
+/* Mimmi og Desses treningsprogram. Alt innhold ligger her.
    For å legge til en video: sett video: 'videos/filnavn.mp4' på øvelsen, eller videos: [{ src, t }] for flere.
    anim: 'id' lar en øvelse bruke 3D-klippet til en annen øvelse. */
 window.PROGRAM = {
-  name: 'Mimmi',
+  name: 'Mimmi og Desse',
+  people: ['Mimmi', 'Desse'],
   credit: 'Laget med omtanke av Frikk og Karianne.',
   note: { title: 'GREPET FÅR EKSTRA OPPMERKSOMHET', text: 'Et sterkt grep gjør hverdagen lettere, fra å åpne lokk til å bære handleposer. Derfor er det en kort grep- og balanseøkt mellom styrkeøktene. Den tar bare 10 minutter.' },
   planLabel: 'Utstyr',
@@ -325,6 +326,81 @@ window.PROGRAM = {
       ]
     },
 
+
+    /* ---------- kettlebell ---------- */
+    'kb-goblet': {
+      name: 'Knebøy med kettlebell', load: { bein: 55, sete: 35, mage: 10 }, kit: 'Kettlebell (og en stol bak deg hvis du vil)',
+      dose: '3 runder × 10–12', sets: 3, reps: '10–12 ganger', rest: 75,
+      steps: ['Hold kettlebellen inntil brystet med begge hender rundt håndtaket.', 'Sett deg ned og bakover til lårene er omtrent vannrette, eller til du så vidt kjenner stolen.', 'Press deg opp gjennom hele foten.'],
+      tip: 'Utfordring: tre sekunder ned, og et sekunds pause i bunnen.',
+      careful: 'Knærne peker samme vei som tærne, og hælene blir i gulvet.',
+      view: 'side', tempo: [1.8, 0.4, 1.1, 0.6], props: [{ t: 'kb', on: 'both' }],
+      poses: [
+        { P: [108, 113], t: 3, an: { ik: [126, 76], bend: -1 }, af: { ik: [126, 76], bend: -1 }, ln: { ik: [114, 195] }, lf: { ik: [110, 195] } },
+        { P: [84, 150], t: 30, an: { ik: [124, 116], bend: -1 }, af: { ik: [124, 116], bend: -1 }, ln: { ik: [114, 195] }, lf: { ik: [110, 195] } }
+      ]
+    },
+    'kb-markloft': {
+      name: 'Markløft med kettlebell', load: { sete: 45, bein: 35, rygg: 20 }, kit: 'Kettlebell',
+      dose: '3 runder × 10–12', sets: 3, reps: '10–12 ganger', rest: 75,
+      steps: ['Stå med kettlebellen på gulvet mellom føttene.', 'Skyv hoftene bakover, bøy litt i knærne, og ta tak i håndtaket med begge hender. Ryggen er rett.', 'Reis deg opp ved å presse hoftene frem, og sett den rolig ned igjen på samme måte.'],
+      tip: 'Dette er den tryggeste måten å løfte noe tungt fra gulvet på, også i hverdagen.',
+      careful: 'Ryggen er rett hele veien. Det er hoftene og beina som løfter.',
+      view: 'side', tempo: [1.4, 0.4, 1.2, 0.6], props: [{ t: 'kb', on: 'both' }],
+      poses: [
+        { P: [84, 138], t: 52, an: [-4, -4], af: [-4, -4], ln: { ik: [108, 195] }, lf: { ik: [104, 195] } },
+        { P: [106, 113], t: 2, an: [2, 2], af: [2, 2], ln: { ik: [108, 195] }, lf: { ik: [104, 195] } }
+      ]
+    },
+    'kb-sving': {
+      name: 'Kettlebell-sving', load: { sete: 55, bein: 20, rygg: 15, underarmer: 10 }, kit: 'Kettlebell og god plass rundt deg',
+      dose: '3 runder × 12–15', sets: 3, reps: '12–15 ganger', rest: 75,
+      steps: ['Stå litt bredere enn hoftene, og hold kettlebellen med begge hender og strake armer.', 'Skyv hoftene bakover så kettlebellen svinger bak mellom beina.', 'Press hoftene kraftig frem, så kettlebellen svinger opp til brysthøyde. Armene bare henger med.'],
+      tip: 'Det er hoftene som gjør jobben, ikke armene. Lær bevegelsen med en lett kettlebell først.',
+      careful: 'Rett rygg, og stå oppreist på toppen. Ikke len deg bakover.',
+      view: 'side', tempo: [0.6, 0.1, 0.6, 0.15], props: [{ t: 'kb', on: 'both' }],
+      poses: [
+        { P: [86, 128], t: 62, an: [-28, -28], af: [-28, -28], ln: { ik: [106, 195] }, lf: { ik: [102, 195] } },
+        { P: [108, 113], t: -2, an: [92, 92], af: [92, 92], ln: { ik: [106, 195] }, lf: { ik: [102, 195] } }
+      ]
+    },
+    'kb-press': {
+      name: 'Skulderpress med kettlebell', load: { skuldre: 65, armer: 25, mage: 10 }, kit: 'Kettlebell',
+      dose: '3 runder × 8–10 per arm', sets: 3, reps: '8–10 per arm', rest: 60,
+      steps: ['Hold kettlebellen i skulderhøyde, med kula liggende mot baksiden av underarmen.', 'Press den rett opp over hodet til armen er strak.', 'Senk rolig ned til skulderen. Bytt arm etter runden.'],
+      tip: 'Stram setet og magen, så står du stødigere.',
+      careful: 'Ikke svai i ryggen. Håndleddet er rett.',
+      view: 'front', tempo: [1.0, 0.4, 1.5, 0.4], props: [{ t: 'kb', on: 'ar' }],
+      poses: [
+        { P: [110, 113], ar: [24, 168], al: [6, 4], lr: [2, 2], ll: [2, 2] },
+        { P: [110, 113], ar: [174, 178], al: [6, 4], lr: [2, 2], ll: [2, 2] }
+      ]
+    },
+    'kb-roing': {
+      name: 'Roing med kettlebell', load: { rygg: 65, armer: 25, underarmer: 10 }, kit: 'Kettlebell og en stol eller sofakant',
+      dose: '3 runder × 10–12 per arm', sets: 3, reps: '10–12 per arm', rest: 60,
+      steps: ['Støtt den ene hånden på stolsetet, og len deg frem med rett rygg.', 'Trekk kettlebellen opp mot hoften, med albuen tett inntil kroppen.', 'Senk rolig ned. Bytt arm etter runden.'],
+      tip: 'Klem skulderbladet bakover på toppen.',
+      careful: 'Ryggen er rett hele veien. Ikke vri overkroppen.',
+      view: 'side', tempo: [1.0, 0.5, 1.4, 0.4], props: [{ t: 'chair', x: 170, y: 142, back: 'right' }, { t: 'kb', on: 'an' }],
+      poses: [
+        { P: [92, 112], t: 70, an: [0, 0], af: { ik: [148, 142] }, ln: { ik: [104, 195] }, lf: { ik: [92, 195] } },
+        { P: [92, 112], t: 70, an: { ik: [118, 112], bend: -1 }, af: { ik: [148, 142] }, ln: { ik: [104, 195] }, lf: { ik: [92, 195] } }
+      ]
+    },
+    'kb-koffert': {
+      name: 'Koffertbæring', load: { underarmer: 45, mage: 35, rygg: 20 }, kit: 'Kettlebell',
+      dose: '2 ganger × 30 sek per hånd', sets: 2, reps: '30 sek per hånd', rest: 30, timed: 30,
+      steps: ['Hold kettlebellen i én hånd, som en koffert.', 'Gå rolig rundt i rommet. Stå helt rett, og ikke la deg trekke ned mot siden.', 'Bytt hånd etter 30 sekunder.'],
+      tip: 'Trener grepet og magen samtidig.',
+      careful: 'Skuldrene ned og bak, og overkroppen rett.',
+      view: 'side', tempo: [0.55, 0.05, 0.55, 0.05], props: [{ t: 'kb', on: 'an' }],
+      poses: [
+        { P: [110, 114], t: 1, an: [2, 2], af: [-14, -6], ln: { ik: [124, 195] }, lf: { ik: [96, 194] } },
+        { P: [110, 114], t: 1, an: [2, 2], af: [14, 20], ln: { ik: [96, 194] }, lf: { ik: [124, 195] } }
+      ]
+    },
+
     /* ---------- balanse ---------- */
     'tandem': {
       name: 'Stå med en fot foran den andre', load: { legger: 60, mage: 25, sete: 15 }, kit: 'Ingenting',
@@ -357,11 +433,14 @@ window.PROGRAM = {
     Bu: { name: 'Styrke B', code: 'B', sub: 'Hele kroppen', minutes: 30, list: ['stegopp', 'hofte-bak', 'armhev-vegg', 'rygghev', 'fuglehund', 'baere'] },
     Am: { name: 'Styrke A', code: 'A', sub: 'Hele kroppen, med manualer', minutes: 35, list: ['reis-deg', 'skulderpress', 'roing-manual', 'markloft', 'bicepscurl', 'tahev', 'handledd'] },
     Bm: { name: 'Styrke B', code: 'B', sub: 'Hele kroppen, med manualer', minutes: 35, list: ['stegopp', 'armhev-vegg', 'sidehev', 'hammercurl', 'triceps', 'bondegang', 'handledd-revers'] },
+    Ak: { name: 'Styrke A', code: 'A', sub: 'Hele kroppen, med kettlebell', minutes: 35, list: ['kb-goblet', 'armhev-vegg', 'kb-roing', 'kb-markloft', 'kb-press', 'kb-koffert'] },
+    Bk: { name: 'Styrke B', code: 'B', sub: 'Hele kroppen, med kettlebell', minutes: 35, list: ['stegopp', 'kb-sving', 'armhev-vegg', 'rygghev', 'kb-press', 'tahev-stol'] },
     GB: { name: 'Grep og balanse', code: 'G', sub: 'Kort økt', minutes: 10, list: ['tandem', 'ett-bein', 'handkle', 'klem', 'baere'] }
   },
   // the plan runs as a cycle: after the last session comes the next one in the list
   plans: {
     uten: { name: 'Uten utstyr', desc: 'Bare stol, vegg og ting du har hjemme. Styrke A, grep og balanse, styrke B, grep og balanse, hviledag.', cycle: ['Au', 'GB', 'Bu', 'GB', 'hvile'] },
+    kb: { name: 'Med kettlebell', desc: 'Når du har en kettlebell. Styrke A, grep og balanse, styrke B, grep og balanse, hviledag.', cycle: ['Ak', 'GB', 'Bk', 'GB', 'hvile'] },
     med: { name: 'Med manualer', desc: 'Når du har manualer. Styrke A, grep og balanse, styrke B, grep og balanse, hviledag.', cycle: ['Am', 'GB', 'Bm', 'GB', 'hvile'] }
   },
   defaultPlan: 'uten',
@@ -370,7 +449,7 @@ window.PROGRAM = {
 
   about: [
     ['Hvordan er planen bygget opp?', 'Du følger en fast rekkefølge: styrke A, grep og balanse, styrke B, grep og balanse, og så en hviledag. Så starter den på nytt. Appen holder styr på hvilken økt som er neste.'],
-    ['Uten eller med manualer?', 'Planen starter uten utstyr. Får du manualer, velger du «Med manualer» under Innstillinger. Da byttes øvelsene ut med tyngre varianter.'],
+    ['Uten utstyr, kettlebell eller manualer?', 'Planen starter uten utstyr. Har du en kettlebell eller manualer, velger du det under Innstillinger. Da byttes øvelsene ut med tyngre varianter. Dere kan velge hver for dere på hver deres telefon.'],
     ['Hvor mange ganger?', '3 runder med 10–15 repetisjoner. De siste 2–3 skal kjennes tunge, men fortsatt med fin teknikk.'],
     ['Når skal jeg gjøre det tyngre?', 'Klarer du 15 med god form i alle rundene, velger du utfordringen under øvelsen, eller tar tyngre vekter.'],
     ['Hvis jeg hopper over en dag?', 'Ingen fare. Appen tar bare den neste økten i rekken når du trener igjen.'],

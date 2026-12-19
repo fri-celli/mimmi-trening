@@ -25,7 +25,7 @@ export function mount(root, api) {
   const sesName = sug.done ? null : P.sessions[sug.id].name;
   root.innerHTML = `<div class="holo">
     <canvas class="holo-c" aria-label="3D-kropp. Dra for å snurre, trykk på en kroppsdel."></canvas>
-    <div class="h-top"><div><small>${api.greet().toUpperCase()}</small><b>${P.name}</b></div><button class="hbtn" id="h-simple">Enkel visning</button></div>
+    <div class="h-top"><div><small>${api.greet().toUpperCase()}</small><b>${api.who ? api.who() : P.name}</b></div><button class="hbtn" id="h-simple">Enkel visning</button></div>
     <div class="h-stats"><span>Denne uken<b>${api.weekCount()}</b></span><span>Totalt<b>${total}</b></span>
       ${sug.done ? '<span class="ok">Trent i dag ✓</span>' : `<a class="h-go" href="#kjor-${sug.id}">${I.play}${sesName}</a>`}</div>
     <div class="h-load" id="h-load">Laster hologram …</div>
