@@ -150,9 +150,9 @@
         <div class="body2d" id="body2d" role="img" aria-label="Kropp. Trykk på en kroppsdel."></div>
         <p class="hint">Trykk på kroppen, eller velg under.</p>
       </div>
-      <div class="areas">${AREAS.map(a => `<a class="area" href="#omrade-${a.id}" data-area="${a.id}"><b>${a.name}</b><span>${areaList(a.id).length} øvelser</span></a>`).join('')}</div>
+      <div class="areas">${AREAS.map(a => `<a class="area" href="#omrade-${a.id}" data-area="${a.id}"><b>${a.name}</b><span>${areaList(a.id).length} øvelse${areaList(a.id).length === 1 ? '' : 'r'}</span></a>`).join('')}</div>
       <div class="more">
-        <a class="row" href="#okter"><span class="ic">${I.list}</span><div><b>Alle øktene</b><span>Økt A, Økt B og balanse</span></div>${I.chev}</a>
+        <a class="row" href="#okter"><span class="ic">${I.list}</span><div><b>Alle øktene</b><span>${[...new Set(plan().cycle.filter(x => x !== 'hvile'))].map(k => SESS[k].name).join(', ')}</span></div>${I.chev}</a>
         <a class="row" href="#fremgang"><span class="ic">${I.chart}</span><div><b>Min fremgang</b><span>Se hvor mye du har trent</span></div>${I.chev}</a>
         <a class="row" href="#om"><span class="ic">${I.info}</span><div><b>Slik trener du</b><span>Planen, hvor tungt, og når du skal øke</span></div>${I.chev}</a>
         <a class="row" href="#innstillinger"><span class="ic">${I.gear}</span><div><b>Innstillinger</b><span>Større tekst og 3D-visning</span></div>${I.chev}</a>
