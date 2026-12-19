@@ -1,0 +1,1 @@
+window.ANIM = ["marsj", "reis-deg", "stegopp", "sidebein", "hofte-bak", "tahev-stol", "markloft", "tahev", "armhev-vegg", "skraplanke", "w-klem", "fuglehund", "skulderpress", "roing-manual", "sidehev", "bicepscurl", "hammercurl", "triceps", "handkle", "klem", "handledd", "handledd-revers", "bondegang", "ett-bein", "tandem"];
